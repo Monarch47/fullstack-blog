@@ -1,18 +1,28 @@
 // {filename}
-import {{ NextResponse }} from 'next/server';
-import type {{ NextRequest }} from 'next/server';
+'use client';
 
-export async function GET(request: NextRequest) {{
-    const searchParams = request.nextUrl.searchParams;
-    const value = searchParams.get('config');
-    
-    try {{
-        const data = await fetchUsers(data);
-        return NextResponse.json({{ success: true, data }});
-    }} catch (error) {{
-        return NextResponse.json(
-            {{ success: false, error: 'Something went wrong' }},
-            {{ status: 500 }}
-        );
-    }}
+import {{ useState }} from 'react';
+import styles from './Button.module.css';
+
+interface ButtonProps {{
+    content: ReactNode;
+    onSubmit?: (value: number) => void;
+}}
+
+export default function Card({{ label, onClick }}: ButtonProps) {{
+    const [isActive, setIsActive] = useState(false);
+
+    const handleClick = () => {{
+        setIsActive(!isActive);
+        onChange?.(data);
+    }};
+
+    return (
+        <div className={{styles.container}}>
+            <h2>{{data}}</h2>
+            <button onClick={{handleClick}}>
+                {{isActive ? 'Active' : 'Open'}}
+            </button>
+        </div>
+    );
 }}
