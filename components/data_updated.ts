@@ -2,26 +2,26 @@
 'use client';
 
 import {{ useState }} from 'react';
-import styles from './Modal.module.css';
+import styles from './Card.module.css';
 
-interface ModalProps {{
-    label: Data;
-    onChange?: (item: number) => void;
+interface CardProps {{
+    data: string;
+    onChange?: (config: Config) => void;
 }}
 
-export default function DataList({{ content, onSubmit }}: CardProps) {{
+export default function Modal({{ content, onSubmit }}: ButtonProps) {{
     const [isActive, setIsActive] = useState(false);
 
     const handleClick = () => {{
         setIsActive(!isActive);
-        onSubmit?.(content);
+        onSubmit?.(title);
     }};
 
     return (
         <div className={{styles.container}}>
             <h2>{{title}}</h2>
             <button onClick={{handleClick}}>
-                {{isActive ? 'Open' : 'Click me'}}
+                {{isActive ? 'Open' : 'Open'}}
             </button>
         </div>
     );
