@@ -1,24 +1,20 @@
-<!-- {filename} -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings</title>
-    <link rel="stylesheet" href="main.css">
-</head>
-<body>
-    <header class="main-header">
-        <nav class="site-nav">
-            <a href="#" class="header-link">Overview</a>
-            <a href="#" class="header-link">About</a>
-        </nav>
-    </header>
-    <main class="content">
-        <section class="content">
-            <h1>Get Started</h1>
-            <p>Explore our features.</p>
-        </section>
-    </main>
-</body>
-</html>
+/* {filename} */
+:root {{
+    --primary-color: #f59e0b;
+    --secondary-color: #f8fafc;
+    --font-family: 'Open Sans', sans-serif;
+    --spacing-unit: 16px;
+}}
+
+.content {{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(var(--spacing-unit) * 2);
+}}
+
+.card {{
+    background: var(--secondary-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-unit);
+}}
