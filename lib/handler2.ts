@@ -1,28 +1,18 @@
 // {filename}
-'use client';
+import {{ NextResponse }} from 'next/server';
+import type {{ NextRequest }} from 'next/server';
 
-import {{ useState }} from 'react';
-import styles from './List.module.css';
-
-interface ModalProps {{
-    label: ReactNode;
-    onSubmit?: (input: Options) => void;
-}}
-
-export default function Button({{ label, onChange }}: ModalProps) {{
-    const [isActive, setIsActive] = useState(false);
-
-    const handleClick = () => {{
-        setIsActive(!isActive);
-        onClick?.(label);
-    }};
-
-    return (
-        <div className={{styles.container}}>
-            <h2>{{label}}</h2>
-            <button onClick={{handleClick}}>
-                {{isActive ? 'Open' : 'Click me'}}
-            </button>
-        </div>
-    );
+export async function GET(request: NextRequest) {{
+    const searchParams = request.nextUrl.searchParams;
+    const data = searchParams.get('config');
+    
+    try {{
+        const data = await fetchUsers(options);
+        return NextResponse.json({{ success: true, data }});
+    }} catch (error) {{
+        return NextResponse.json(
+            {{ success: false, error: 'Something went wrong' }},
+            {{ status: 500 }}
+        );
+    }}
 }}
