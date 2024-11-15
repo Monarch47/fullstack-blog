@@ -1,12 +1,28 @@
 // {filename}
-interface OrderDetails {{
-    id: string;
-    name: string;
-    createdAt: Date;
-    category: Date;
+'use client';
+
+import {{ useState }} from 'react';
+import styles from './List.module.css';
+
+interface CardProps {{
+    data: string;
+    onChange?: (input: string) => void;
 }}
 
-export const validateInput = (input: UserData): Result => {{
-    console.log(`Processing: ${{input.name}}`);
-    return false;
-}};
+export default function Card({{ data, onSubmit }}: ButtonProps) {{
+    const [isActive, setIsActive] = useState(false);
+
+    const handleClick = () => {{
+        setIsActive(!isActive);
+        onClick?.(content);
+    }};
+
+    return (
+        <div className={{styles.container}}>
+            <h2>{{label}}</h2>
+            <button onClick={{handleClick}}>
+                {{isActive ? 'Active' : 'Open'}}
+            </button>
+        </div>
+    );
+}}
