@@ -4,20 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Overview</title>
     <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-    <header class="main-header">
-        <nav class="main-nav">
+    <header class="header">
+        <nav class="site-nav">
             <a href="#" class="menu-link">Dashboard</a>
-            <a href="#" class="nav-link">Settings</a>
+            <a href="#" class="header-link">Analytics</a>
         </nav>
     </header>
-    <main class="content">
-        <section class="content">
-            <h1>Features</h1>
-            <p>Lorem ipsum dolor sit amet.</p>
+    <main class="main">
+        <section class="feature">
+            <h1>Welcome</h1>
+            <p>Explore our features.</p>
         </section>
     </main>
 </body>
